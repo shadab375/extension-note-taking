@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Notes - YouTube Note Taker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #aaa;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+    
+    .video-card {
+      background: #1a1a1a;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+    
+    .video-card:hover {
+      border-color: #3ea6ff;
+    }
+    
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+    
+    .video-info h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #3ea6ff;
+    }
+    
+    .video-meta {
+      font-size: 14px;
+      color: #717171;
+      margin-bottom: 4px;
+    }
+    
+    .video-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: 500;
+    }
+    
+    .btn-primary {
+      background: #3ea6ff;
+      color: #0f0f0f;
+    }
+    
+    .btn-primary:hover {
+      background: #4db3ff;
+    }
+    
+    .btn-secondary {
+      background: #272727;
+      color: #fff;
+    }
+    
+    .btn-secondary:hover {
+      background: #303030;
+    }
+    
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    
+    .note-item {
+      background: #212121;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    
+    .note-timestamp {
+      background: #3ea6ff;
+      color: #0f0f0f;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-family: monospace;
+    }
+    
+    .note-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ddd;
+      white-space: pre-wrap;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #717171;
+    }
+    
+    .empty-state h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    
+    .search-box {
+      background: #1a1a1a;
+      border: 1px solid #3a3a3a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+    
+    .search-box:focus {
+      outline: none;
+      border-color: #3ea6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 All Your Notes</h1>
+    <p class="subtitle">Manage and review all your YouTube notes in one place</p>
+    
+    <input 
+      type="text" 
+      id="search-box" 
+      class="search-box" 
+      placeholder="Search notes..."
+    >
+    
+    <div id="notes-container"></div>
+  </div>
+  
+  <script src="all-notes.js"></script>
+</body>
+</html>
+

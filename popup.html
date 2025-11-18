@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Note Taker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+    }
+    
+    h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .info-section {
+      background: #1a1a1a;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #303030;
+      margin-bottom: 16px;
+    }
+    
+    .info-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 16px;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #3ea6ff;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: #717171;
+      margin-top: 4px;
+    }
+    
+    .button {
+      background: #3ea6ff;
+      color: #0f0f0f;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    
+    .button:hover {
+      background: #4db3ff;
+    }
+    
+    .button-secondary {
+      background: #272727;
+      color: #fff;
+      margin-top: 8px;
+    }
+    
+    .button-secondary:hover {
+      background: #303030;
+    }
+    
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #717171;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #303030;
+    }
+  </style>
+</head>
+<body>
+  <h2>📝 YouTube Note Taker</h2>
+  
+  <div class="info-section">
+    <div class="info-text">
+      Open any YouTube video and click the note icon on the right side to start taking timestamped notes!
+    </div>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="total-videos">0</div>
+        <div class="stat-label">Videos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="total-notes">0</div>
+        <div class="stat-label">Notes</div>
+      </div>
+    </div>
+  </div>
+  
+  <button class="button" id="view-all-notes">View All Notes</button>
+  <button class="button button-secondary" id="export-all">Export All Notes</button>
+  
+  <div class="footer">
+    v1.0.0 | Made with ❤️
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
